@@ -1,9 +1,10 @@
 # CHANGELOG - GAP package SmallClassNr
 
-## 1.8.0 (2026-12-31)
+## 1.8.0 (2026-12-13)
 
 ### Changed
 - Now requires GAP version >= 4.17.
+- Further work on the `IdClassNr` identification.
 - Janitorial changes.
 
 ## 1.7.3 (2026-11-27)
