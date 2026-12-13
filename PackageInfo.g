@@ -68,23 +68,16 @@ PackageDoc := rec(
 Dependencies := rec(
     GAP := ">= 4.17",
     NeededOtherPackages := [],
-    SuggestedOtherPackages := [],
-    TestPackages := [
-        [ "atlasrep", "2.1.12" ],
-        [ "perfgrp",  "1.0.0" ],
-        [ "primgrp",  "5.0.1" ],
-        [ "smallgrp", "1.7.0" ],
-        [ "transgrp", "3.6.5" ],
-    ]
+    SuggestedOtherPackages := []
 ),
 
 Extensions := [
     rec(
-        needed := [ [ "smallgrp", "1.5.4" ] ],
+        needed := [ [ "smallgrp", "1.7.0" ] ],
         testfiles := [ "tst/idgroup.tst" ]
     ),
     rec(
-        needed := [ [ "primgrp", "3.4.4" ] ],
+        needed := [ [ "primgrp", "5.0.1" ] ],
         testfiles := [ "tst/primgrp.tst" ]
     ),
     rec(
@@ -96,7 +89,7 @@ Extensions := [
         testfiles := [ "tst/perfgrp.tst" ]
     ),
     rec(
-        needed := [ [ "atlasrep", "2.1.9" ] ],
+        needed := [ [ "atlasrep", "2.1.12" ] ],
         testfiles := [ "tst/atlasname.tst" ]
     ),
 ],
