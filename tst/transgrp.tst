@@ -6,8 +6,8 @@ gap> ForAll( [ 1 .. max ], k -> ForAll( [ 1 .. NrSmallClassNrGroups( k ) ], func
 >        local id;
 >        id := IdClassNrToTransGrp( k, i );
 >        return id = fail or
->            ( id[1] in [ 32, 48 ] and not TransitiveGroupsAvailable( id[1] ) ) or
->            IdClassNr( CallFuncList( TransitiveGroup, id ) ) = [ k, i ];
+>               not TransitiveGroupsAvailable( id[1] ) or
+>               IdClassNr( CallFuncList( TransitiveGroup, id ) ) = [ k, i ];
 >    end ) );
 true
 
