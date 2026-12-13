@@ -70,10 +70,10 @@ Dependencies := rec(
     NeededOtherPackages := [],
     SuggestedOtherPackages := [],
     TestPackages := [
-        [ "atlasrep", "2.1.9" ],
+        [ "atlasrep", "2.1.12" ],
         [ "perfgrp",  "1.0.0" ],
-        [ "primgrp",  "3.4.4" ],
-        [ "smallgrp", "1.5.4" ],
+        [ "primgrp",  "5.0.1" ],
+        [ "smallgrp", "1.7.0" ],
         [ "transgrp", "3.6.5" ],
     ]
 ),
