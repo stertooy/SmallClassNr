@@ -1,5 +1,12 @@
 # CHANGELOG - GAP package SmallClassNr
 
+## 1.8.0 (2026-12-13)
+
+### Changed
+- Now requires GAP version >= 4.17.
+- `TransGrp` IDs of degrees 32 and 48 are now available.
+- Janitorial changes.
+
 ## 1.7.3 (2026-11-27)
 
 ### Changed

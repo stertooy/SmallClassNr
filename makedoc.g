@@ -25,14 +25,9 @@ fi;
 
 # Load all dependencies
 pkgsToLoad := [
-    [ "GAPDoc", "1.6.7" ],
-    [ "Autodoc", "2026.03.17" ],
+    [ "GAPDoc", "1.6.11" ],
+    [ "Autodoc", "2026.11.15" ],
     [ pkgName, pkgVers ],
-    [ "SmallGrp", "1.5.4" ],
-    [ "PrimGrp", "3.4.4" ],
-    [ "TransGrp", "3.6.5" ],
-    [ "PerfGrp", "1.0.0" ],
-    [ "AtlasRep", "2.1.9" ],
 ];
 if IsBound( info.Extensions ) then
     for ext in info.Extensions do
