@@ -1833,7 +1833,7 @@ end );
 
 AddDictionary( SCN.IdClassNr.Select, [ 17, 32256 ], function( G )
     local val;
-    val := IsTrivial( FrattiniSubgroup( G ) );
+    val := IsFrattiniFree( G );
     if val then
         return 99;
     else
@@ -2975,7 +2975,7 @@ end );
 
 AddDictionary( SCN.IdClassNr.Select, [ 19, 96768 ], function( G )
     local val;
-    val := IsTrivial( FrattiniSubgroup( G ) );
+    val := IsFrattiniFree( G );
     if val then
         return 167;
     else
