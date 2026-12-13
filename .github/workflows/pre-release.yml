@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gap-version: [ "devel" ]
+        gap-version: [ "4.17.0-beta1", "devel" ]
         mode: [ "onlyneeded", "default", "loadall" ]
     steps:
 
@@ -38,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        gap-version: [ "devel" ]
+        gap-version: [ "4.17.0-beta1", "devel" ]
         mode: [ "onlyneeded", "default", "loadall" ]
     steps:
 
