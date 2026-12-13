@@ -4,7 +4,7 @@
 
 ### Changed
 - Now requires GAP version >= 4.17.
-- Further work on the `IdClassNr` identification.
+- `TransGrp` IDs of degrees 32 and 48 are now available.
 - Janitorial changes.
 
 ## 1.7.3 (2026-11-27)
