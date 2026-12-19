@@ -5,6 +5,6 @@
 InstallGlobalFunction(
     LoadUnverifiedSmallClassNrGroups,
     function()
-        SCN.Available := Union( List( SCN.Classifications, c -> c.ks ) );
+        SCN.Available := Union( SCN.Available, SCN.Unverified );
     end
 );

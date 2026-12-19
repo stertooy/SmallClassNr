@@ -1,7 +1,3 @@
-SCN.Available := Union( List(
-    Filtered( SCN.Classifications, c -> c.verified ), c -> c.ks
-) );
-
 ###############################################################################
 ##
 ## ReadData( k, file )
