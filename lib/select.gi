@@ -50,16 +50,16 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     NrSmallClassNrGroups,
     function( arg... )
-        local ksfv, n, k, groups, iter;
+        local ksfv, n, k, size, iter;
         ksfv := CallFuncList( SCN.ExtractClassNrsAndSizes, arg );
         n := 0;
         if IsEmpty( ksfv[ 3 ] ) then
             for k in ksfv[ 1 ] do
-                groups := SCN.GetClass( k ).Groups;
+                size := SCN.GetClass( k ).sizes;
                 if IsList( ksfv[ 2 ] ) then
-                    n := n + Number( groups, g -> g.Size in ksfv[ 2 ] );
+                    n := n + Number( size, x -> x in ksfv[ 2 ] );
                 else
-                    n := n + Length( groups );
+                    n := n + Length( size );
                 fi;
             od;
         else

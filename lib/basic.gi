@@ -18,13 +18,13 @@ InstallGlobalFunction(
         k := Flat( arg )[ 1 ];
         i := Flat( arg )[ 2 ];
         entry := SCN.GetEntry( k, i );
-        if ValueOption( "AsPermGroup" ) <> true and IsBound( entry.Code ) then
-            G := PcGroupCode( entry.Code, entry.Size );
+        if ValueOption( "AsPermGroup" ) <> true and IsBound( entry.code ) then
+            G := PcGroupCode( entry.code, entry.size );
             SpecialPcgs( G );
         else
-            gens := entry.Gens;
+            gens := entry.gens;
             G := Group( gens, () );
-            SetSize( G, entry.Size );
+            SetSize( G, entry.size );
             SetSmallGeneratingSet( G, gens );
             SetMinimalGeneratingSet( G, gens );
             SetNrMovedPoints( G, LargestMovedPoint( G ) );

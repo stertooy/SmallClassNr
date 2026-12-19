@@ -1,36 +1,36 @@
 return [
   rec(
     i := 1,
-    IdGroup := 1,
-    TransGrp := [ 4, 1 ],
-    Size := 4,
-    Code := 5,
-    Gens := [ (1,2,3,4) ]
+    idgroup := 1,
+    transgrp := [ 4, 1 ],
+    size := 4,
+    code := 5,
+    gens := [ (1,2,3,4) ]
   ),
   rec(
     i := 2,
-    IdGroup := 2,
-    TransGrp := [ 4, 2 ],
-    Size := 4,
-    Code := 0,
-    Gens := [ (1,2), (3,4) ]
+    idgroup := 2,
+    transgrp := [ 4, 2 ],
+    size := 4,
+    code := 0,
+    gens := [ (1,2), (3,4) ]
   ),
   rec(
     i := 3,
-    IdGroup := 1,
-    PrimGrp := [ 5, 2 ],
-    TransGrp := [ 5, 2 ],
-    Size := 10,
-    Code := 227,
-    Gens := [ (1,2)(3,4), (1,4)(2,5) ]
+    idgroup := 1,
+    primgrp := [ 5, 2 ],
+    transgrp := [ 5, 2 ],
+    size := 10,
+    code := 227,
+    gens := [ (1,2)(3,4), (1,4)(2,5) ]
   ),
   rec(
     i := 4,
-    IdGroup := 3,
-    PrimGrp := [ 4, 1 ],
-    TransGrp := [ 4, 4 ],
-    Size := 12,
-    Code := 7012,
-    Gens := [ (1,2,3), (1,4,2) ]
+    idgroup := 3,
+    primgrp := [ 4, 1 ],
+    transgrp := [ 4, 4 ],
+    size := 12,
+    code := 7012,
+    gens := [ (1,2,3), (1,4,2) ]
   ),
 ];

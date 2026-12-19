@@ -1,7 +1,6 @@
 ReadPackage( "SmallClassNr", "lib/_smallclassnr.gi" );
 ReadPackage( "SmallClassNr", "data/classifications.g" );
 
-ReadPackage( "SmallClassNr", "lib/catalogue.g" );
 ReadPackage( "SmallClassNr", "lib/basic.g" );
 ReadPackage( "SmallClassNr", "lib/convert.g" );
 ReadPackage( "SmallClassNr", "lib/idclassnr.g" );

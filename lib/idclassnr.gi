@@ -12,14 +12,14 @@ InstallMethod(
         class := SCN.GetClass( kG );
 
         size := Size( G );
-        ids := class.GroupsByOrder[ Position( class.Orders, size ) ];
+        ids := Positions( class.sizes, size );
         if Length( ids ) = 1 then
             return [ kG, ids[ 1 ] ];
         fi;
 
-        if not IsBound( class.Identify ) then
-            class.Identify := SCN.ReadData( kG, "identify.g" );
+        if not IsBound( class.identify ) then
+            class.identify := SCN.ReadData( kG, "identify.g" );
         fi;
-        return [ kG, class.Identify.( size )( G ) ];
+        return [ kG, class.identify.( size )( G ) ];
     end
 );
