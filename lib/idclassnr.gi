@@ -7,17 +7,21 @@ InstallMethod(
     "generic method",
     [ IsGroup ],
     function( G )
-        local kG, size, ids, id;
+        local kG, class, size, ids;
         kG := NrConjugacyClasses( G );
-        SCN.ClassNrAvailable( kG );
-
+        class := SCN.GetClass( kG );
         size := Size( G );
-        ids := Positions( SCN.Data.Size[ kG ], size );
+        ids := SCN.IdsBySize( class, size );
         if Length( ids ) = 1 then
             return [ kG, ids[ 1 ] ];
+        elif IsEmpty( ids ) then
+            Error( "no catalogue entry for class number ", kG,
+                   " and order ", size );
         fi;
 
-        id := LookupDictionary( SCN.IdClassNr.Select, [ kG, size ] );
-        return [ kG, id( G ) ];
+        if not IsBound( class.Identify ) then
+            class.Identify := SCN.ReadData( kG, "identify.g" );
+        fi;
+        return [ kG, class.Identify.( size )( G ) ];
     end
 );

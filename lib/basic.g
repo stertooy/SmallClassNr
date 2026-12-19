@@ -1,24 +1,11 @@
 ###############################################################################
 ##
-## ClassNrAvailable( k )
+## GetEntry( k, i )
 ##
-SCN.ClassNrAvailable := function( k )
-    if not SmallClassNrGroupsAvailable( k ) then
-        Error(
-            "the library of groups of class number ",
-            k, " is not available"
-        );
-    fi;
-end;
-
-###############################################################################
-##
-## GroupIdAvailable( k, i )
-##
-SCN.GroupIdAvailable := function( k, i )
-    local len;
-    SCN.ClassNrAvailable( k );
-    len := Length( SCN.Data.Size[ k ] );
+SCN.GetEntry := function( k, i )
+    local groups, len;
+    groups := SCN.GetClass( k ).Groups;
+    len := Length( groups );
     if not i in [ 1 .. len ] then
         if len = 1 then
             Error( "there is just 1 group of class number ", k );
@@ -26,4 +13,5 @@ SCN.GroupIdAvailable := function( k, i )
             Error( "there are just ", len, " groups of class number ", k );
         fi;
     fi;
+    return groups[ i ];
 end;
