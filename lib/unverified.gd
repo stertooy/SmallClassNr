@@ -2,6 +2,6 @@
 
 #! @Section completeclass
 
-#! @Description Loads the groups with class numbers 15 to 20.
+#! @Description Enables access to the currently unverified classification(s)
 #! @Arguments
 DeclareGlobalFunction( "LoadUnverifiedSmallClassNrGroups" );

@@ -1,1 +1,1 @@
-BindGlobal( "SCN", rec( Data := rec() ) );
+BindGlobal( "SCN", rec( Data := [] ) );

@@ -55,8 +55,7 @@ InstallGlobalFunction(
         n := 0;
         if IsEmpty( ksfv[ 3 ] ) then
             for k in ksfv[ 1 ] do
-                SCN.ClassNrAvailable( k );
-                size := SCN.Data.Size[ k ];
+                size := SCN.GetClass( k ).sizes;
                 if IsList( ksfv[ 2 ] ) then
                     n := n + Number( size, x -> x in ksfv[ 2 ] );
                 else
