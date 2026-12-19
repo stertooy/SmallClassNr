@@ -12,9 +12,6 @@ SCN.ReadData := function( k, file )
         DirectoriesPackageLibrary( "SmallClassNr", "data" ),
         Concatenation( String( k ), "/", file )
     );
-    if path = fail then
-        Error( "missing ", file, " for class number ", k );
-    fi;
     return ReadAsFunction( path )();
 end;
 
@@ -23,7 +20,7 @@ end;
 ## GetClass( k )
 ##
 SCN.GetClass := function( k )
-    local entries, groups, entry, orders, byOrder, pos;
+    local groups, entry, orders, byOrder, pos;
     if IsBound( SCN.Data[ k ] ) then
         return SCN.Data[ k ];
     fi;
@@ -34,13 +31,8 @@ SCN.GetClass := function( k )
         );
     fi;
 
-    entries := SCN.ReadData( k, "groups.g" );
     groups := [];
-    for entry in entries do
-        if not entry.i in [ 1 .. Length( entries ) ] or
-           IsBound( groups[ entry.i ] ) then
-            Error( "invalid or duplicate group ID ", [ k, entry.i ] );
-        fi;
+    for entry in SCN.ReadData( k, "groups.g" ) do
         groups[ entry.i ] := entry;
     od;
 
@@ -56,25 +48,4 @@ SCN.GetClass := function( k )
         GroupsByOrder := byOrder
     );
     return SCN.Data[ k ];
-end;
-
-###############################################################################
-##
-## IdsBySize( class, size )
-##
-SCN.IdsBySize := function( class, size )
-    local pos;
-    pos := Position( class.Orders, size );
-    if pos = fail then
-        return [];
-    fi;
-    return class.GroupsByOrder[ pos ];
-end;
-
-###############################################################################
-##
-## UnloadData()
-##
-SCN.UnloadData := function()
-    SCN.Data := [];
 end;

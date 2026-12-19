@@ -10,13 +10,11 @@ InstallMethod(
         local kG, class, size, ids;
         kG := NrConjugacyClasses( G );
         class := SCN.GetClass( kG );
+
         size := Size( G );
-        ids := SCN.IdsBySize( class, size );
+        ids := class.GroupsByOrder[ Position( class.Orders, size ) ];
         if Length( ids ) = 1 then
             return [ kG, ids[ 1 ] ];
-        elif IsEmpty( ids ) then
-            Error( "no catalogue entry for class number ", kG,
-                   " and order ", size );
         fi;
 
         if not IsBound( class.Identify ) then

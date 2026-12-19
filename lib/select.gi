@@ -13,7 +13,7 @@ InstallGlobalFunction(
             fnc := ksfv[ 3 ],
             vls := ksfv[ 4 ],
             apg := ValueOption( "AsPermGroup" ) = true,
-            pos := [ 1, 1, fail ],
+            pos := [ 1, 1 ],
             nxt := fail,
             IsDoneIterator := SCN.IsDoneIterator,
             NextIterator := SCN.NextIterator,
@@ -50,13 +50,17 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     NrSmallClassNrGroups,
     function( arg... )
-        local ksfv, n, k, lists, iter;
+        local ksfv, n, k, groups, iter;
         ksfv := CallFuncList( SCN.ExtractClassNrsAndSizes, arg );
         n := 0;
         if IsEmpty( ksfv[ 3 ] ) then
             for k in ksfv[ 1 ] do
-                lists := SCN.MatchingIdLists( SCN.GetClass( k ), ksfv[ 2 ] );
-                n := n + Sum( lists, Length );
+                groups := SCN.GetClass( k ).Groups;
+                if IsList( ksfv[ 2 ] ) then
+                    n := n + Number( groups, g -> g.Size in ksfv[ 2 ] );
+                else
+                    n := n + Length( groups );
+                fi;
             od;
         else
             iter := CallFuncList( IteratorSmallClassNrGroups, arg );

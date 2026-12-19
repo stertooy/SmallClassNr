@@ -14,9 +14,10 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     SmallClassNrGroup,
     function( arg... )
-        local id, entry, gens, G;
-        id := Flat( arg );
-        entry := SCN.GetEntry( id[ 1 ], id[ 2 ] );
+        local k, i, entry, gens, G;
+        k := Flat( arg )[ 1 ];
+        i := Flat( arg )[ 2 ];
+        entry := SCN.GetEntry( k, i );
         if ValueOption( "AsPermGroup" ) <> true and IsBound( entry.Code ) then
             G := PcGroupCode( entry.Code, entry.Size );
             SpecialPcgs( G );
@@ -28,8 +29,8 @@ InstallGlobalFunction(
             SetMinimalGeneratingSet( G, gens );
             SetNrMovedPoints( G, LargestMovedPoint( G ) );
         fi;
-        SetNrConjugacyClasses( G, id[ 1 ] );
-        SetIdClassNr( G, [ id[ 1 ], entry.i ] );
+        SetNrConjugacyClasses( G, k );
+        SetIdClassNr( G, [ k, i ] );
         return G;
     end
 );

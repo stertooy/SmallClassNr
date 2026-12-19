@@ -3,9 +3,10 @@
 ## IdClassNrToOtherId( old_id, arg... )
 ##
 SCN.IdClassNrToOtherId := function( old_id, arg... )
-    local entry, new_id, name;
-    old_id := Flat( old_id );
-    entry := SCN.GetEntry( old_id[ 1 ], old_id[ 2 ] );
+    local k, i, entry, new_id, name;
+    k := Flat( old_id )[ 1 ];
+    i := Flat( old_id )[ 2 ];
+    entry := SCN.GetEntry( k, i );
     new_id := [];
     for name in arg do
         if not IsBound( entry.( name ) ) then

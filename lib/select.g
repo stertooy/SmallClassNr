@@ -38,7 +38,7 @@ end;
 ## ExtractClassNrsAndSizes( arg... )
 ##
 SCN.ExtractClassNrsAndSizes := function( arg... )
-    local con, fnc, vls, pos, kGs, sZs, sizes;
+    local con, fnc, vls, pos, kGs, sZs;
     con := CallFuncList( SCN.ConditionList, arg );
     fnc := con[ 1 ];
     vls := con[ 2 ];
@@ -49,39 +49,14 @@ SCN.ExtractClassNrsAndSizes := function( arg... )
         kGs := Intersection( kGs, Remove( vls, pos ) );
         pos := Position( fnc, NrConjugacyClasses );
     od;
-
     pos := Position( fnc, Size );
-    sZs := [];
+    sZs := PositiveIntegers;
     while pos <> fail do
         Remove( fnc, pos );
-        sizes := Remove( vls, pos );
-        if IsRange( sizes ) then
-            Add( sZs, ShallowCopy( sizes ) );
-        else
-            Add( sZs, Set( sizes ) );
-        fi;
+        sZs := Intersection( sZs, Remove( vls, pos ) );
         pos := Position( fnc, Size );
     od;
-    SortBy( sZs, Length );
     return [ kGs, sZs, fnc, vls ];
-end;
-
-###############################################################################
-##
-## MatchingIdLists( class, sizes )
-##
-SCN.MatchingIdLists := function( class, sizes )
-    local matches, orders, positions;
-    if IsEmpty( sizes ) then
-        return [ [ 1 .. Length( class.Groups ) ] ];
-    fi;
-    matches := order -> ForAll( sizes, values -> order in values );
-    if Length( sizes[ 1 ] ) < Length( class.Orders ) then
-        orders := Filtered( sizes[ 1 ], matches );
-        return List( orders, order -> SCN.IdsBySize( class, order ) );
-    fi;
-    positions := PositionsProperty( class.Orders, matches );
-    return class.GroupsByOrder{ positions };
 end;
 
 ###############################################################################
@@ -89,7 +64,7 @@ end;
 ## NextSmallClassNrGroup( itr, apg )
 ##
 SCN.NextSmallClassNrGroup := function( itr, apg )
-    local kGs, sZs, fnc, vls, pos, i, j, ids, kG, lists, G;
+    local kGs, sZs, fnc, vls, pos, i, j, kG, groups, G;
     kGs := itr!.kGs;
     sZs := itr!.sZs;
     fnc := itr!.fnc;
@@ -97,33 +72,26 @@ SCN.NextSmallClassNrGroup := function( itr, apg )
     pos := itr!.pos;
     i := pos[ 1 ];
     j := pos[ 2 ];
-    ids := pos[ 3 ];
     while i <= Length( kGs ) do
         kG := kGs[ i ];
-        if ids = fail then
-            lists := SCN.MatchingIdLists( SCN.GetClass( kG ), sZs );
-            if Length( lists ) = 1 then
-                ids := lists[ 1 ];
-            else
-                ids := Concatenation( lists );
-                Sort( ids );
-            fi;
-        fi;
-        while j <= Length( ids ) do
-            G := SmallClassNrGroup( kG, ids[ j ] : AsPermGroup := apg );
+        groups := SCN.GetClass( kG ).Groups;
+        while j <= Length( groups ) do
             j := j + 1;
+            if not groups[ j - 1 ].Size in sZs then
+                continue;
+            fi;
+            G := SmallClassNrGroup( kG, j - 1 : AsPermGroup := apg );
             if ForAll(
                 [ 1 .. Length( fnc ) ],
                 k -> fnc[ k ]( G ) in vls[ k ]
             ) then
-                return [ [ i, j, ids ], G ];
+                return [ [ i, j ], G ];
             fi;
         od;
         i := i + 1;
         j := 1;
-        ids := fail;
     od;
-    return [ [ i, j, fail ], fail ];
+    return [ [ i, j ], fail ];
 end;
 
 ###############################################################################
