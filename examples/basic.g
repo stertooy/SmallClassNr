@@ -22,7 +22,7 @@ IdClassNr( AlternatingGroup( 4 ) );
 #! @BeginExample
 SmallClassNrGroupsAvailable( 14 );
 #! true
-SmallClassNrGroupsAvailable( 21 );
+SmallClassNrGroupsAvailable( 101 );
 #! false
 #! @EndExample
 #! @EndChunk

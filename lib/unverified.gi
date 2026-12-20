@@ -5,6 +5,6 @@
 InstallGlobalFunction(
     LoadUnverifiedSmallClassNrGroups,
     function()
-        ReadPackage( "SmallClassNr", "data/unverified/read.g" );
+        SCN.Available := Union( SCN.Available, SCN.Unverified );
     end
 );

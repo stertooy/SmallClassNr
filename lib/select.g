@@ -64,7 +64,7 @@ end;
 ## NextSmallClassNrGroup( itr, apg )
 ##
 SCN.NextSmallClassNrGroup := function( itr, apg )
-    local kGs, sZs, fnc, vls, pos, i, j, kG, G;
+    local kGs, sZs, fnc, vls, pos, i, j, kG, sizes, G;
     kGs := itr!.kGs;
     sZs := itr!.sZs;
     fnc := itr!.fnc;
@@ -74,10 +74,10 @@ SCN.NextSmallClassNrGroup := function( itr, apg )
     j := pos[ 2 ];
     while i <= Length( kGs ) do
         kG := kGs[ i ];
-        SCN.ClassNrAvailable( kG );
-        while j <= Length( SCN.Data.Size[ kG ] ) do
+        sizes := SCN.GetClass( kG ).sizes;
+        while j <= Length( sizes ) do
             j := j + 1;
-            if not SCN.Data.Size[ kG ][ j - 1 ] in sZs then
+            if not sizes[ j - 1 ] in sZs then
                 continue;
             fi;
             G := SmallClassNrGroup( kG, j - 1 : AsPermGroup := apg );

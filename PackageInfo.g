@@ -2,8 +2,8 @@ SetPackageInfo( rec(
 
 PackageName := "SmallClassNr",
 Subtitle := "Library of finite groups with small class number",
-Version := "1.8.0",
-Date := "13/12/2026",
+Version := "1.8.1",
+Date := "20/12/2026",
 License := "GPL-2.0-or-later",
 
 Persons := [
@@ -74,23 +74,28 @@ Dependencies := rec(
 Extensions := [
     rec(
         needed := [ [ "smallgrp", "1.7.0" ] ],
-        testfiles := [ "tst/idgroup.tst" ]
+        testfiles := [ "tst/idgroup.tst" ],
+        filename := "lib/empty.g"
     ),
     rec(
         needed := [ [ "primgrp", "5.0.1" ] ],
-        testfiles := [ "tst/primgrp.tst" ]
+        testfiles := [ "tst/primgrp.tst" ],
+        filename := "lib/empty.g"
     ),
     rec(
         needed := [ [ "transgrp", "3.6.5" ] ],
-        testfiles := [ "tst/transgrp.tst" ]
+        testfiles := [ "tst/transgrp.tst" ],
+        filename := "lib/empty.g"
     ),
     rec(
         needed := [ [ "perfgrp", "1.0.0" ] ],
-        testfiles := [ "tst/perfgrp.tst" ]
+        testfiles := [ "tst/perfgrp.tst" ],
+        filename := "lib/empty.g"
     ),
     rec(
         needed := [ [ "atlasrep", "2.1.12" ] ],
-        testfiles := [ "tst/atlasname.tst" ]
+        testfiles := [ "tst/atlasname.tst" ],
+        filename := "lib/empty.g"
     ),
 ],
 

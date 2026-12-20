@@ -4,7 +4,7 @@
 ##
 InstallGlobalFunction(
     SmallClassNrGroupsAvailable,
-    k -> IsBound( SCN.Data.Size[ k ] )
+    k -> k in SCN.Available
 );
 
 ###############################################################################
@@ -14,22 +14,17 @@ InstallGlobalFunction(
 InstallGlobalFunction(
     SmallClassNrGroup,
     function( arg... )
-        local k, i, size, code, gens, G;
+        local k, i, entry, gens, G;
         k := Flat( arg )[ 1 ];
         i := Flat( arg )[ 2 ];
-        SCN.GroupIdAvailable( k, i );
-        size := SCN.Data.Size[ k ][ i ];
-        if (
-            ValueOption( "AsPermGroup" ) <> true and
-            IsBound( SCN.Data.Code[ k ][ i ] )
-        ) then
-            code := SCN.Data.Code[ k ][ i ];
-            G := PcGroupCode( code, size );
+        entry := SCN.GetEntry( k, i );
+        if ValueOption( "AsPermGroup" ) <> true and IsBound( entry.code ) then
+            G := PcGroupCode( entry.code, entry.size );
             SpecialPcgs( G );
         else
-            gens := SCN.Data.Gens[ k ][ i ];
+            gens := entry.gens;
             G := Group( gens, () );
-            SetSize( G, size );
+            SetSize( G, entry.size );
             SetSmallGeneratingSet( G, gens );
             SetMinimalGeneratingSet( G, gens );
             SetNrMovedPoints( G, LargestMovedPoint( G ) );

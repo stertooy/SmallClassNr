@@ -4,7 +4,7 @@
 ##
 InstallGlobalFunction(
     IdClassNrToIdGroup,
-    { arg... } -> SCN.IdClassNrToOtherId( arg, "Size", "IdGroup" )
+    { arg... } -> SCN.IdClassNrToOtherId( arg, "size", "idgroup" )
 );
 
 ###############################################################################
@@ -13,7 +13,7 @@ InstallGlobalFunction(
 ##
 InstallGlobalFunction(
     IdClassNrToPerfGrp,
-    { arg... } -> SCN.IdClassNrToOtherId( arg, "Size", "PerfGrp" )
+    { arg... } -> SCN.IdClassNrToOtherId( arg, "size", "perfgrp" )
 );
 
 ###############################################################################
@@ -22,7 +22,7 @@ InstallGlobalFunction(
 ##
 InstallGlobalFunction(
     IdClassNrToPrimGrp,
-    { arg... } -> SCN.IdClassNrToOtherId( arg, "PrimGrp" )
+    { arg... } -> SCN.IdClassNrToOtherId( arg, "primgrp" )
 );
 
 ###############################################################################
@@ -31,7 +31,7 @@ InstallGlobalFunction(
 ##
 InstallGlobalFunction(
     IdClassNrToTransGrp,
-    { arg... } -> SCN.IdClassNrToOtherId( arg, "TransGrp" )
+    { arg... } -> SCN.IdClassNrToOtherId( arg, "transgrp" )
 );
 
 ###############################################################################
@@ -40,5 +40,5 @@ InstallGlobalFunction(
 ##
 InstallGlobalFunction(
     IdClassNrToAtlasName,
-    { arg... } -> SCN.IdClassNrToOtherId( arg, "AtlasName" )
+    { arg... } -> SCN.IdClassNrToOtherId( arg, "atlasname" )
 );
