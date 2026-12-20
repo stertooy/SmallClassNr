@@ -2,8 +2,8 @@ SetPackageInfo( rec(
 
 PackageName := "SmallClassNr",
 Subtitle := "Library of finite groups with small class number",
-Version := "1.8.0",
-Date := "13/12/2026",
+Version := "1.8.1",
+Date := "20/12/2026",
 License := "GPL-2.0-or-later",
 
 Persons := [
