@@ -1,5 +1,10 @@
 # CHANGELOG - GAP package SmallClassNr
 
+## 1.8.1 (2026-12-20)
+
+### Changed
+- Restructured the group data.
+
 ## 1.8.0 (2026-12-13)
 
 ### Changed
